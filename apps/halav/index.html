@@ -82,6 +82,12 @@ b { font-weight: 700; }
 .gap { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 14px; font-size: 16px; color: var(--muted); }
 .gap h3 { color: var(--fg); }
 
+.p2 { border: 1.5px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 0 0 14px; }
+.p2 > .tag { display: inline-block; font: 700 13px var(--display); color: var(--card); background: var(--accent); border-radius: 5px; padding: 1px 8px; margin-bottom: 6px; }
+.p2 ul, .p2 ol { margin: 0 0 8px; padding-inline-start: 1.2em; display: grid; gap: 4px; }
+.p2 p:last-child, .p2 ul:last-child { margin-bottom: 0; }
+.p2 figure { margin-top: 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .src { display: inline-flex; gap: 6px; align-items: center; font-size: 15px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
 .src:hover, .src:focus-visible { color: var(--accent); border-color: var(--accent); }
 .src span { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
@@ -119,12 +125,13 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 
   <!-- 0 -->
   <section class="step" data-title="פתיחה">
-    <p class="kicker">דה-לונגי מגניפיקה S · לפי Tyler Martin, חלק 1</p>
+    <p class="kicker">דה-לונגי מגניפיקה S · לפי Tyler Martin, חלקים 1 ו-2</p>
     <h1>חלב חלק ומבריק, בלי בועות</h1>
-    <figure><img src="img/hero.jpg" alt="קפוצ'ינו עם ציור לאטה בסוף הסרטון"><figcaption>התוצאה בסוף הסרטון.</figcaption></figure>
+    <figure><img src="img/hero.jpg" alt="קפוצ'ינו עם ציור לאטה בסוף הסרטון"><figcaption>התוצאה בסוף חלק 1.</figcaption></figure>
     <p>המטרה לפי הסרטון: חלב <b>שנראה כמו צבע רטוב</b>. לא סמיך מדי, לא נוזלי מדי, מבריק ובלי בועות. לא ערימת קצף מעל הקפה.</p>
     <p>הסדר במכונה הזאת: <b>קודם מקציפים את החלב, ורק אחר כך מוציאים את האספרסו.</b></p>
-    <p>מדפדפים עם הכפתורים למטה. בכל שלב יש קישור לרגע המדויק בסרטון, אם משהו לא ברור.</p>
+    <p>השלבים מחלק 1. מה שהוא הוסיף בחלק 2 מופיע בתוך השלב המתאים במסגרת <b>"חלק 2"</b>, או כשלב חדש. בחלק 2 הוא צובע את החלב בכחול, כדי שיהיה אפשר לראות את המערבולת.</p>
+    <p>מדפדפים עם הכפתורים למטה. בכל שלב יש קישור לרגע המדויק בסרטון.</p>
   </section>
 
   <!-- 1 -->
@@ -134,23 +141,27 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
     <figure><img src="img/attachment.jpg" alt="טיילר מחזיק את השרוול השחור שהוריד ממקל הקיטור"><figcaption>זה השרוול שהוא מוריד (ה"קפוצ'ינו מייקר" שמגיע עם המכונה).</figcaption></figure>
     <p>לדבריו השרוול מייצר יותר מדי קצף, ו"הופך את החלב לאמבטיית קצף". בשביל חלב חלק הוא ממליץ לנסות בלי. הוא גם אומר במפורש: לנסות עם ובלי ולראות.</p>
     <div class="warn">
-      <h3>אזהרה (מהתיאור של הסרטון, לא מתוך הסרטון)</h3>
+      <h3>אזהרה: הפיה בקצה יכולה לעוף</h3>
       <ul>
-        <li>בלי השרוול, הפיה הפלסטיק הקטנה בקצה המקל יכולה להשתחרר ולעוף לתוך החלב.</li>
-        <li>לפני כל הפעלה: לדחוף אותה חזק למעלה שתהיה תקועה במקום.</li>
-        <li>לא לשקוע עמוק. סנטימטר בתוך החלב מספיק.</li>
-        <li>אחרי ניקוי, להרכיב רק כשהכל יבש לגמרי.</li>
+        <li>בלי השרוול, הפיה הקטנה בקצה המקל מוחזקת רק בטבעת גומי אחת. בחלק 2 הוא מספר שזה קרה לו כמה פעמים: היא עפה לתוך החלב.</li>
+        <li><b>לפני כל הקצפה:</b> לבדוק שהפיה תקועה חזק במקום.</li>
+        <li>לנקות את כל החלקים, ולהרכיב רק כשהכל יבש לגמרי.</li>
+        <li>למה זה קורה: אם הפתח חסום בחלב יבש והמקל עמוק מדי בחלב, הקיטור יוצא דרך החיבור ומעיף את הפיה. לכן לא לשקוע עמוק. סנטימטר מספיק.</li>
         <li>הכי בטוח: להשאיר את השרוול. הוא מחזיק את הפיה.</li>
       </ul>
     </div>
-    <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=26s" target="_blank" rel="noopener">לראות בסרטון <span>0:26</span></a>
+    <figure><img src="img/p2-nozzle.jpg" alt="הפיה הקטנה שהוסרה מקצה המקל"><figcaption>חלק 2: הפיה שיכולה להשתחרר.</figcaption></figure>
+    <div class="links">
+      <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=26s" target="_blank" rel="noopener">חלק 1 <span>0:26</span></a>
+      <a class="src" href="https://www.youtube.com/watch?v=JrFIIMIvD7g&t=753s" target="_blank" rel="noopener">חלק 2 <span>12:33</span></a>
+    </div>
   </section>
 
   <!-- 2 -->
-  <section class="step" data-title="כמה חלב">
+  <section class="step" data-title="איזה חלב וכמה">
     <p class="kicker">הכנה</p>
-    <h2>כמה חלב שמים בקנקן</h2>
-    <figure><img src="img/fill.jpg" alt="קנקן עם חלב, עט מצביע על גובה החלב ליד הזרבובית"><figcaption>העט מראה את הגובה: קצת מתחת לנקודה שבה הזרבובית של הקנקן מתחילה.</figcaption></figure>
+    <h2>איזה חלב, וכמה שמים בקנקן</h2>
+    <figure><img src="img/fill.jpg" alt="קנקן עם חלב, עט מצביע על גובה החלב ליד הזרבובית"><figcaption>חלק 1: העט מראה את הגובה, קצת מתחת לנקודה שבה הזרבובית של הקנקן מתחילה.</figcaption></figure>
     <ol class="do">
       <li>חלב <b>קר</b>.</li>
       <li>ממלאים <b>עד קצת מתחת לתחתית הזרבובית</b>.</li>
@@ -158,24 +169,63 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
       <li><b>פלאט וויט:</b> קצת יותר.</li>
     </ol>
     <p>למה לא למלא עד למעלה: בסוף מסובבים את הקנקן כדי ללטש את החלב, ובקנקן מלא מדי אי אפשר לסובב כמו שצריך.</p>
-    <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=58s" target="_blank" rel="noopener">לראות בסרטון <span>0:58</span></a>
+    <div class="p2">
+      <span class="tag">חלק 2</span>
+      <ul>
+        <li><b>חלב מלא</b> נותן את התוצאה הכי קרמית. אפשר גם דל שומן, נטול לקטוז או חלב צמחי "לבריסטה". הם מתנהגים קצת אחרת, ולדבריו הצמחיים יוצאים יותר אווריריים וקצפיים.</li>
+        <li>הקנקן שלו: <b>400 מ"ל</b>. הוא ממלא <b>בערך עד החצי, 200 מ"ל</b>. ככה אפשר ליצור מערבולת ולשמור עליה.</li>
+        <li>עם המכונה הזאת הוא לא היה משתמש בקנקן הרבה יותר גדול או קטן.</li>
+      </ul>
+      <figure><img src="img/p2-pitcher.jpg" alt="קנקן נירוסטה מסומן 200"><figcaption>הקנקן מחלק 2, עם הסימון של 200 מ"ל.</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=58s" target="_blank" rel="noopener">חלק 1 <span>0:58</span></a>
+      <a class="src" href="https://www.youtube.com/watch?v=JrFIIMIvD7g&t=69s" target="_blank" rel="noopener">חלק 2 <span>1:09</span></a>
+    </div>
   </section>
 
   <!-- 3 -->
-  <section class="step" data-title="מנקים את המקל">
-    <p class="kicker">הכנה</p>
-    <h2>משחררים קיטור לכוס ריקה</h2>
-    <figure><img src="img/purge.jpg" alt="מקל הקיטור מעל כוס לבנה ריקה, יד על הידית בצד שמאל למעלה"><figcaption>בהדגמה: המקל בתוך כוס ריקה, והיד על הידית בצד שמאל למעלה שפותחת וסוגרת את הקיטור.</figcaption></figure>
-    <p>בהדגמה המלאה, לפני שהוא מכניס את הקנקן, הוא פותח קיטור לכמה שניות לתוך כוס ריקה וסוגר. במחברת שלו כתוב: "1. purge wand" (לנקות את המקל).</p>
-    <p>בתיאור של הסרטון הוא מסביר למה: שלא יישארו שאריות חלב יבש שחוסמות את הפתח.</p>
-    <div class="gap">
-      <h3>מה הסרטון לא מסביר</h3>
-      איך מכינים את המכונה למצב קיטור לא מוסבר בחלק הזה. רואים רק שהוא פותח וסוגר את הקיטור עם הידית בצד שמאל למעלה. לפרטים: חוברת ההוראות של המכונה, או חלק 2.
+  <section class="step" data-title="מטים את המכונה אחורה">
+    <p class="kicker">הכנה · חדש מחלק 2</p>
+    <h2>מטים את המכונה קצת אחורה</h2>
+    <div class="pair">
+      <figure><img src="img/p2-tilt-prop.jpg" alt="מניח מטלית מקופלת מתחת לחזית המכונה"><figcaption>מניח משהו מתחת לחזית המכונה.</figcaption></figure>
+      <figure><img src="img/p2-tilt-angle.jpg" alt="שרטוט קווים שמראה את זווית המקל לפני ואחרי"><figcaption>הקווים בסרטון: זווית המקל לפני ואחרי.</figcaption></figure>
     </div>
-    <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=612s" target="_blank" rel="noopener">לראות בסרטון <span>10:12</span></a>
+    <p>המקל במכונה הזאת עומד כמעט ישר, לא כמו בבית קפה. לכן חוץ מזה שהוא מטה את הקנקן, הוא <b>מטה את כל המכונה קצת אחורה</b>: שם משהו מתחת לחלק הקדמי שלה. בסרטון זו מטלית מקופלת.</p>
+    <p>לדבריו זה נראה כמו שינוי קטן, אבל זה עושה הבדל:</p>
+    <ul class="do">
+      <li>זווית יותר נוחה לעבודה.</li>
+      <li>המערבולת מתחילה מהר יותר.</li>
+      <li>אפשר להטות את הקנקן הרבה בלי שהחלב יישפך, גם כשהוא כמעט מלא.</li>
+    </ul>
+    <a class="src" href="https://www.youtube.com/watch?v=JrFIIMIvD7g&t=707s" target="_blank" rel="noopener">חלק 2 <span>11:47</span></a>
   </section>
 
   <!-- 4 -->
+  <section class="step" data-title="מחממים את המקל">
+    <p class="kicker">הכנה</p>
+    <h2>משחררים קיטור לכוס ריקה, ואז מיד לחלב</h2>
+    <figure><img src="img/purge.jpg" alt="מקל הקיטור מעל כוס לבנה ריקה, יד על הידית בצד שמאל למעלה"><figcaption>חלק 1: המקל בתוך כוס ריקה, והיד על הידית בצד שמאל למעלה שפותחת וסוגרת את הקיטור.</figcaption></figure>
+    <p>לפני שמכניסים את הקנקן, פותחים קיטור לכמה שניות לתוך כוס ריקה וסוגרים. במחברת שלו בחלק 1 כתוב: "1. purge wand". בתיאור של הסרטון הוא מסביר: שלא יישארו שאריות חלב יבש שחוסמות את הפתח.</p>
+    <div class="p2">
+      <span class="tag">חלק 2</span>
+      <p><b>הכי חשוב: סוגרים, ומיד פותחים שוב</b> כשהקנקן כבר במקום. אם עובר יותר מדי זמן, המשאבה מאבדת את הלחץ ומתחילה שוב מטפטוף.</p>
+      <p>בלי החימום הזה: המערבולת מתחילה באיחור, יש הרבה רעש ונוצרות בועות שלא רוצים. עם החימום: ישר מערבולת, וישר מתחילים להכניס אוויר.</p>
+      <figure><img src="img/p2-prime-compare.jpg" alt="השוואה: משמאל בלי חימום, מימין עם חימום"><figcaption>משמאל בלי חימום: בועות ורעש. מימין עם חימום: מערבולת מיד.</figcaption></figure>
+      <figure><img src="img/p2-prime-pitcher.jpg" alt="מכניס את הקנקן מיד אחרי שחרור הקיטור"><figcaption>מיד אחרי שחרור הקיטור, הקנקן כבר מתחת למקל.</figcaption></figure>
+    </div>
+    <div class="gap">
+      <h3>מה הסרטונים לא מסבירים</h3>
+      איך מכינים את המכונה למצב קיטור לא מוסבר בשני החלקים. רואים רק שהוא פותח וסוגר את הקיטור עם הידית בצד שמאל למעלה. לפרטים: חוברת ההוראות של המכונה.
+    </div>
+    <div class="links">
+      <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=612s" target="_blank" rel="noopener">חלק 1 <span>10:12</span></a>
+      <a class="src" href="https://www.youtube.com/watch?v=JrFIIMIvD7g&t=188s" target="_blank" rel="noopener">חלק 2 <span>3:08</span></a>
+    </div>
+  </section>
+
+  <!-- 5 -->
   <section class="step" data-title="איפה המקל בתוך הקנקן">
     <p class="kicker">מיקום</p>
     <h2>איפה המקל בתוך הקנקן</h2>
@@ -194,28 +244,51 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
       <h3>נשארים שם</h3>
       במיקום הזה נשארים כל התהליך. מותר לתקן קצת לצדדים כדי שהמערבולת תהיה מהירה יותר, אבל אם זזים הרבה המערבולת לא יציבה. בלחץ קיטור נמוך, כמו במכונה הזאת, מוצאים את הנקודה ולא זזים ממנה.
     </div>
-    <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=104s" target="_blank" rel="noopener">לראות בסרטון <span>1:44</span></a>
+    <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=104s" target="_blank" rel="noopener">חלק 1 <span>1:44</span></a>
   </section>
 
-  <!-- 5 -->
+  <!-- 6 -->
+  <section class="step" data-title="איך מחזיקים יציב">
+    <p class="kicker">מיקום · חדש מחלק 2</p>
+    <h2>יד אחת נשענת על המכונה</h2>
+    <figure><img src="img/p2-grip.jpg" alt="שתי ידיים על הקנקן, אחת נשענת על המכונה"><figcaption>שתי ידיים על הקנקן, ואחת מהן נשענת גם על המכונה.</figcaption></figure>
+    <p>לפעמים צריך תזוזות קטנטנות ומדויקות. עם יד רועדת זה פשוט לא יוצא.</p>
+    <ol class="do">
+      <li>שתי ידיים על הקנקן כבר עוזרות.</li>
+      <li>הכי יציב: <b>יד אחת נשענת על המכונה</b> באיזושהי צורה.</li>
+      <li>הרעיון: כמה נקודות מגע שלוחצות לכיוונים מנוגדים. ככה האחיזה יציבה, ואפשר לזוז מילימטרים.</li>
+    </ol>
+    <a class="src" href="https://www.youtube.com/watch?v=JrFIIMIvD7g&t=448s" target="_blank" rel="noopener">חלק 2 <span>7:28</span></a>
+  </section>
+
+  <!-- 7 -->
   <section class="step" data-title="פותחים וסוגרים רק כשהקצה בפנים">
     <p class="kicker">כלל שלא שוברים</p>
     <h2>פותחים וסוגרים קיטור רק כשהקצה בתוך החלב</h2>
-    <figure><img src="img/steam-on.jpg" alt="יד אחת מחזיקה את הקנקן, השנייה פותחת את הקיטור בידית למעלה"><figcaption>בהדגמה: הקנקן כבר במקום, ורק אז הוא פותח את הקיטור.</figcaption></figure>
+    <figure><img src="img/steam-on.jpg" alt="יד אחת מחזיקה את הקנקן, השנייה פותחת את הקיטור בידית למעלה"><figcaption>חלק 1: הקנקן כבר במקום, ורק אז הוא פותח את הקיטור.</figcaption></figure>
     <p>בכל פעם שפותחים או סוגרים את הקיטור, <b>הקצה צריך להיות לפחות סנטימטר בתוך החלב</b>. לא כל המקל, רק הקצה.</p>
     <p>אם מורידים את הקנקן לפני שסוגרים:</p>
     <ul class="do">
       <li>נוצר קצף גס למעלה, שהורס חלב שכבר יצא טוב.</li>
       <li>החלב יכול להתיז ולשרוף.</li>
     </ul>
+    <div class="p2">
+      <span class="tag">חלק 2</span>
+      <p>כשמתחילים עמוק, יש <b>צריחה</b> של שנייה-שתיים. זה בסדר. מורידים את הקנקן למקום, הקצה מתחיל לשבור את פני השטח, והצריחה נגמרת. אם המקל נשאר עמוק, הוא פשוט ימשיך לצרוח.</p>
+      <p>לדבריו עדיף להתחיל ככה, קצת עמוק עם הצריחה, מאשר לרוץ ישר לפני השטח. אם מתחילים ישר על פני השטח נוצרות בועות גדולות, וקשה מאוד להפוך אותן אחר כך לחלב חלק.</p>
+      <figure><img src="img/p2-start-deep.jpg" alt="ההתחלה, המקל עמוק בחלב הכחול"><figcaption>ההתחלה: המקל עמוק, רגע לפני שמורידים את הקנקן.</figcaption></figure>
+    </div>
     <div class="check">
       <h3>בפועל</h3>
-      מכניסים את הקצה סנטימטר פנימה, פותחים קיטור, ורק אז מורידים קצת את הקנקן לשלב 1 (השלב הבא).
+      מכניסים את הקצה סנטימטר פנימה, פותחים קיטור, ואחרי שנייה-שתיים מורידים קצת את הקנקן לשלב 1 (השלב הבא).
     </div>
-    <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=185s" target="_blank" rel="noopener">לראות בסרטון <span>3:05</span></a>
+    <div class="links">
+      <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=185s" target="_blank" rel="noopener">חלק 1 <span>3:05</span></a>
+      <a class="src" href="https://www.youtube.com/watch?v=JrFIIMIvD7g&t=352s" target="_blank" rel="noopener">חלק 2 <span>5:52</span></a>
+    </div>
   </section>
 
-  <!-- 6 -->
+  <!-- 8 -->
   <section class="step" data-title="שלב 1: מכניסים אוויר">
     <p class="kicker">הקצפה · שלב 1 מתוך 2</p>
     <h2>שלב 1: מכניסים אוויר</h2>
@@ -236,14 +309,41 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
         <li>קול חזק ורציף = יותר מדי אוויר, ייצא הרבה קצף גס.</li>
       </ul>
     </div>
-    <div class="warn">
-      <h3>רואים בועות גדולות למעלה?</h3>
-      מיד מרימים את הקנקן טיפה, כך שהמקל שוקע קצת יותר. את הבועות הגדולות כבר לא יהיה אפשר לפזר בתוך החלב.
+    <div class="p2">
+      <span class="tag">חלק 2</span>
+      <p>החלב גדל, אז <b>פני השטח עולים</b>. כדי שהקצה יישאר ממש מתחת לפני השטח, <b>מורידים את הקנקן לאט ובהדרגה</b>, יחד עם החלב שעולה.</p>
+      <p>זה לא "שני גבהים קבועים". השלבים חופפים קצת, וצריך להסתכל על החלב כל הזמן ולתקן את הגובה ביד יציבה.</p>
+      <figure><img src="img/p2-lower.jpg" alt="קווים שמראים את פני השטח עולים והקנקן יורד"><figcaption>הקווים בסרטון: פני השטח עולים, והקנקן יורד איתם.</figcaption></figure>
     </div>
-    <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=287s" target="_blank" rel="noopener">לראות בסרטון <span>4:47</span></a>
+    <div class="links">
+      <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=287s" target="_blank" rel="noopener">חלק 1 <span>4:47</span></a>
+      <a class="src" href="https://www.youtube.com/watch?v=JrFIIMIvD7g&t=297s" target="_blank" rel="noopener">חלק 2 <span>4:57</span></a>
+    </div>
   </section>
 
-  <!-- 7 -->
+  <!-- 9 -->
+  <section class="step" data-title="יש בועות גדולות למעלה">
+    <p class="kicker">תיקון · חדש מחלק 2</p>
+    <h2>נוצרו בועות גדולות? מחליקים על פני השטח</h2>
+    <div class="pair">
+      <figure><img src="img/p2-wrong.jpg" alt="חלב כחול עם בועות גדולות, סימן X"><figcaption>ככה זה לא אמור להיראות.</figcaption></figure>
+      <figure><img src="img/p2-right.jpg" alt="חלב כחול חלק במערבולת, סימן וי"><figcaption>ככה כן.</figcaption></figure>
+    </div>
+    <ol class="do">
+      <li>משנים בזהירות את הזווית והגובה של הקנקן, כך שהקצה <b>בקושי מחליק על פני השטח</b>.</li>
+      <li>זה שובר את הבועות ומכניס אותן למערבולת.</li>
+      <li>כשהכל התערבב, יורדים קצת יותר עמוק, כדי לא ליצור בועות חדשות.</li>
+    </ol>
+    <figure><img src="img/p2-fix.jpg" alt="החלב אחרי התיקון, חלק"><figcaption>אחרי התיקון.</figcaption></figure>
+    <p>לדבריו זו גרסה מוגזמת של מה שעושים כל הזמן: תמיד יש קצת קצף למעלה, ותמיד מושכים אותו פנימה למערבולת.</p>
+    <div class="warn">
+      <h3>לא לתקוף את פני השטח</h3>
+      אם מכניסים יותר מדי אוויר בבת אחת, נוצר יותר קצף ממה שאפשר לתקן, ומגיעים למצב שכבר אין לו תיקון.
+    </div>
+    <a class="src" href="https://www.youtube.com/watch?v=JrFIIMIvD7g&t=485s" target="_blank" rel="noopener">חלק 2 <span>8:05</span></a>
+  </section>
+
+  <!-- 10 -->
   <section class="step" data-title="מתי עוברים לשלב 2">
     <p class="kicker">הקצפה · המעבר</p>
     <h2>מתי עוברים לשלב 2: לפי היד</h2>
@@ -252,14 +352,21 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
       <li><b>לאטה ופלאט וויט:</b> ברגע שהחלב <b>כבר לא קר</b>, כשהוא מגיע בערך לחום של העור, עוברים לשלב 2.</li>
       <li><b>קפוצ'ינו:</b> אפשר להישאר בשלב 1 עוד קצת, כי רוצים יותר אוויר ויותר קצף. אבל לא הרבה.</li>
     </ul>
+    <div class="p2">
+      <span class="tag">חלק 2</span>
+      <p>במילים שלו: עוברים כשמרוצים מהנפח שנוסף, <b>וגם</b> הדופן מתחילה להרגיש חמימה.</p>
+    </div>
     <div class="warn">
       <h3>הטעות שכדאי להכיר</h3>
       אם החלב כבר חם ועדיין נמצאים בשלב 1, לא יישאר זמן לשלב 2. החלב יהיה רותח לפני שהבועות התפזרו, ויישאר קצף למעלה ונוזל למטה.
     </div>
-    <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=462s" target="_blank" rel="noopener">לראות בסרטון <span>7:42</span></a>
+    <div class="links">
+      <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=462s" target="_blank" rel="noopener">חלק 1 <span>7:42</span></a>
+      <a class="src" href="https://www.youtube.com/watch?v=JrFIIMIvD7g&t=328s" target="_blank" rel="noopener">חלק 2 <span>5:28</span></a>
+    </div>
   </section>
 
-  <!-- 8 -->
+  <!-- 11 -->
   <section class="step" data-title="שלב 2: מערבולת">
     <p class="kicker">הקצפה · שלב 2 מתוך 2</p>
     <h2>שלב 2: מרימים קצת, ונותנים לחלב להסתובב</h2>
@@ -269,7 +376,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
     </div>
     <ol class="do">
       <li>מרימים את הקנקן <b>טיפה</b>, כך שהקצה שקוע <b>בערך סנטימטר</b>.</li>
-      <li>הקצה כבר <b>לא שובר את פני השטח</b>, כלומר לא מכניס עוד אוויר.</li>
+      <li>הקצה כבר <b>לא שובר את פני השטח</b>, כלומר לא מכניס עוד אוויר. אבל הוא עדיין מושך את פני השטח פנימה (חלק 2).</li>
       <li>נשארים באותו מיקום בצד. עכשיו מתרכזים רק במערבולת.</li>
     </ol>
     <p>המערבולת מושכת את הבועות הקטנות משלב 1 ומפזרת אותן בכל החלב. התנועה בין השלבים קטנה מאוד.</p>
@@ -281,24 +388,43 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
         <li>הרבה יותר שקט משלב 1. בפלאט וויט, או אם לא נכנס מספיק אוויר, יהיה קצת יותר רעש.</li>
       </ul>
     </div>
-    <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=375s" target="_blank" rel="noopener">לראות בסרטון <span>6:15</span></a>
+    <div class="p2">
+      <span class="tag">חלק 2 · מהירות המערבולת</span>
+      <ul>
+        <li>המערבולת צריכה להסתובב <b>במהירות קבועה מההתחלה ועד הסוף</b>. מסתכלים גם על פני השטח וגם על המהירות.</li>
+        <li>בקנקן קטן כל תזוזה קטנה מפריעה למערבולת.</li>
+        <li>מה שעובד לו: <b>להטות את הקנקן קדימה לאט ובהדרגה</b>, במיוחד במעבר לשלב 2. ככה המערבולת ממשיכה להאיץ.</li>
+      </ul>
+      <figure><img src="img/p2-vortex.jpg" alt="חלב כחול מסתובב במערבולת"><figcaption>מערבולת יציבה בחלב הצבוע.</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=375s" target="_blank" rel="noopener">חלק 1 <span>6:15</span></a>
+      <a class="src" href="https://www.youtube.com/watch?v=JrFIIMIvD7g&t=550s" target="_blank" rel="noopener">חלק 2 <span>9:10</span></a>
+    </div>
   </section>
 
-  <!-- 9 -->
+  <!-- 12 -->
   <section class="step" data-title="מתי עוצרים">
     <p class="kicker">סיום ההקצפה</p>
     <h2>עוצרים כשאי אפשר להחזיק את היד</h2>
-    <figure><img src="img/steam-off.jpg" alt="סגירת הקיטור בידית למעלה כשהקנקן עדיין במקום"><figcaption>בהדגמה: סוגר את הקיטור כשהקנקן עדיין במקום.</figcaption></figure>
+    <figure><img src="img/steam-off.jpg" alt="סגירת הקיטור בידית למעלה כשהקנקן עדיין במקום"><figcaption>חלק 1: סוגר את הקיטור כשהקנקן עדיין במקום.</figcaption></figure>
     <ol class="do">
       <li>כשהדופן <b>חמה מדי להחזיק יותר מחצי שנייה</b>, החלב מוכן.</li>
       <li>הקצה נשאר בתוך החלב, <b>סוגרים את הקיטור</b>.</li>
       <li>רק אחרי שסגרת, מורידים את הקנקן.</li>
     </ol>
-    <p>בהדגמה המלאה הקיטור פתוח בערך דקה, מהפתיחה ועד הסגירה.</p>
-    <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=269s" target="_blank" rel="noopener">לראות בסרטון <span>4:29</span></a>
+    <div class="p2">
+      <span class="tag">חלק 2</span>
+      <p>סימן נוסף לסוף: החלב מתחיל לעשות <b>צריחה חזקה יותר</b>, דומה לצליל של ההתחלה. בערך באותו זמן התחתית כבר חמה מדי למגע.</p>
+    </div>
+    <p>בהדגמה המלאה בחלק 1 הקיטור פתוח בערך דקה, מהפתיחה ועד הסגירה.</p>
+    <div class="links">
+      <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=269s" target="_blank" rel="noopener">חלק 1 <span>4:29</span></a>
+      <a class="src" href="https://www.youtube.com/watch?v=JrFIIMIvD7g&t=340s" target="_blank" rel="noopener">חלק 2 <span>5:40</span></a>
+    </div>
   </section>
 
-  <!-- 10 -->
+  <!-- 13 -->
   <section class="step" data-title="מסובבים את הקנקן">
     <p class="kicker">אחרי ההקצפה</p>
     <h2>מסובבים את הקנקן ולא מפסיקים</h2>
@@ -311,10 +437,36 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
       <li><b>ממשיכים להזיז אותו כל הזמן</b>, עד המזיגה. לא מניחים אותו בצד.</li>
     </ol>
     <p>למה: חלב שעומד מתחיל להיפרד. קצף למעלה, נוזל למטה. ככה אי אפשר לצייר.</p>
-    <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=515s" target="_blank" rel="noopener">לראות בסרטון <span>8:35</span></a>
+    <div class="p2">
+      <span class="tag">חלק 2</span>
+      <ul>
+        <li>כדי לסובב טוב צריך מקום בקנקן. אם הוא מלא מדי, <b>מורידים את החלק העליון</b> לפני שמתחילים לסובב. זה מקל על הסיבוב ועל המזיגה, ומוריד את הקצף המיותר שיושב למעלה. (בסרטון זה עובר מהר, ולא רואים בבירור איך הוא עושה את זה.)</li>
+        <li>הליטוש לא מחליף מערבולת טובה בזמן ההקצפה.</li>
+      </ul>
+    </div>
+    <div class="links">
+      <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=515s" target="_blank" rel="noopener">חלק 1 <span>8:35</span></a>
+      <a class="src" href="https://www.youtube.com/watch?v=JrFIIMIvD7g&t=596s" target="_blank" rel="noopener">חלק 2 <span>9:56</span></a>
+    </div>
   </section>
 
-  <!-- 11 -->
+  <!-- 14 -->
+  <section class="step" data-title="דפיקה על השיש">
+    <p class="kicker">אחרי ההקצפה · חדש מחלק 2</p>
+    <h2>דפיקה על השיש: פעם או פעמיים, לא יותר</h2>
+    <figure><img src="img/p2-tap.jpg" alt="הקנקן עם החלב ליד הכוס"><figcaption>מתוך הקטע "point of no return" בחלק 2.</figcaption></figure>
+    <ul class="do">
+      <li>דפיקה אחת או שתיים של הקנקן על השיש מעלה ומפוצצת בועה פה ושם על פני השטח.</li>
+      <li>המטרה: לסיים בלי בועות בכלל. מלטשים ומוזגים, וזהו.</li>
+    </ul>
+    <div class="warn">
+      <h3>נקודת האל-חזור</h3>
+      דפיקות לא יצילו "אמבטיית קצף". אם דפקת פעם-פעמיים וממשיכות לצוץ בועות, החלב כנראה מלא בועות, ושום דפיקה לא תתקן אותו. עדיף להתחיל מחדש, ובפעם הבאה לא ליצור אותן (או לפרק אותן כבר בזמן ההקצפה).
+    </div>
+    <a class="src" href="https://www.youtube.com/watch?v=JrFIIMIvD7g&t=646s" target="_blank" rel="noopener">חלק 2 <span>10:46</span></a>
+  </section>
+
+  <!-- 15 -->
   <section class="step" data-title="אספרסו">
     <p class="kicker">קפה</p>
     <h2>רק עכשיו מוציאים את האספרסו</h2>
@@ -325,10 +477,19 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
       <li>בזמן שהקפה יוצא, ממשיכים לסובב את הקנקן.</li>
       <li>כשהקפה מוכן, מוזגים מיד.</li>
     </ul>
-    <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=536s" target="_blank" rel="noopener">לראות בסרטון <span>8:56</span></a>
+    <div class="p2">
+      <span class="tag">חלק 2 · כמות האספרסו</span>
+      <p>הוא תכנת את כפתור האספרסו הבודד ל<b>בערך 35 מ"ל</b>, כדי שההוצאה תהיה קצת יותר ארוכה והטעם יותר מורכב. את הניסוי של 50 מ"ל מהסרטון הקודם שלו הוא אומר להתעלם ממנו: חלש מדי ובזבוז של פולים.</p>
+      <figure><img src="img/p2-shot35.jpg" alt="תווית 35 מ&quot;ל ליד כפתורי המכונה"><figcaption>התווית "35ml" ליד הכפתור.</figcaption></figure>
+      <p style="font-size:16px;color:var(--muted)">איך מתכנתים את הכמות במכונה לא מוסבר כאן. הוא מפנה לסרטון אחר שלו על הגדרות המכונה.</p>
+    </div>
+    <div class="links">
+      <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=536s" target="_blank" rel="noopener">חלק 1 <span>8:56</span></a>
+      <a class="src" href="https://www.youtube.com/watch?v=JrFIIMIvD7g&t=810s" target="_blank" rel="noopener">חלק 2 <span>13:30</span></a>
+    </div>
   </section>
 
-  <!-- 12 -->
+  <!-- 16 -->
   <section class="step" data-title="מזיגה">
     <p class="kicker">מזיגה</p>
     <h2>החלב צריך להיראות כמו צבע רטוב</h2>
@@ -340,29 +501,39 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
       <h3>מה מחפשים</h3>
       לא סמיך מדי, לא נוזלי מדי. כמו צבע רטוב, מבריק למעלה, בלי בועות.
     </div>
-    <p>את המזיגה עצמה הוא לא מלמד בסרטון. הטיפ היחיד שלו: <b>בהתחלה לא להתעסק בציורים.</b> אם החלב לא טוב, שום ציור לא ייצא. כל המאמץ הולך על החלב.</p>
-    <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=578s" target="_blank" rel="noopener">לראות בסרטון <span>9:38</span></a>
+    <div class="p2">
+      <span class="tag">חלק 2</span>
+      <p>כדאי שיהיה מספיק מקום בקנקן כדי להטות אותו <b>כמעט עד שהוא שוכב</b>, ולמזוג לאט ובשליטה. זה חשוב לציור, וגם כדי שהחלב יתחלק שווה בכוס.</p>
+      <figure><img src="img/p2-pour-space.jpg" alt="מזיגה איטית מקנקן מוטה מאוד"><figcaption>מזיגה מקנקן מוטה מאוד.</figcaption></figure>
+    </div>
+    <p>את המזיגה עצמה הוא לא מלמד. הטיפ היחיד שלו מחלק 1: <b>בהתחלה לא להתעסק בציורים.</b> אם החלב לא טוב, שום ציור לא ייצא. כל המאמץ הולך על החלב.</p>
+    <div class="links">
+      <a class="src" href="https://www.youtube.com/watch?v=6LZ0XKgaPbM&t=578s" target="_blank" rel="noopener">חלק 1 <span>9:38</span></a>
+      <a class="src" href="https://www.youtube.com/watch?v=JrFIIMIvD7g&t=628s" target="_blank" rel="noopener">חלק 2 <span>10:28</span></a>
+    </div>
   </section>
 
-  <!-- 13 -->
+  <!-- 17 -->
   <section class="step" data-title="כל התהליך ברשימה אחת">
     <p class="kicker">לפעם הבאה</p>
     <h2>כל התהליך ברשימה אחת</h2>
     <ol class="cheat">
-      <li>חלב קר עד קצת מתחת לזרבובית (קפוצ'ינו פחות, פלאט וויט יותר).</li>
-      <li>קיטור לכוס ריקה לכמה שניות.</li>
+      <li>מכונה מוטה קצת אחורה (משהו מתחת לחזית).</li>
+      <li>חלב מלא וקר, בערך חצי קנקן (200 מ"ל בקנקן של 400).</li>
+      <li>לבדוק שהפיה בקצה המקל תקועה חזק.</li>
+      <li>קיטור לכוס ריקה, לסגור, ומיד הקנקן במקום.</li>
       <li>זרבובית צמודה למקל, להטות אליך, קצה באמצע ואז הצידה (בין המרכז לדופן).</li>
-      <li>קצה סנטימטר בפנים, לפתוח קיטור.</li>
-      <li>שלב 1: קצה בפני השטח, קול של קריעת נייר בפרצים.</li>
+      <li>יד אחת נשענת על המכונה.</li>
+      <li>קצה סנטימטר בפנים, לפתוח קיטור. צריחה של שנייה-שתיים ואז להוריד.</li>
+      <li>שלב 1: קצה בפני השטח, קריעת נייר בפרצים. להוריד את הקנקן יחד עם החלב שעולה.</li>
+      <li>בועות גדולות? להחליק על פני השטח עד שנעלמות, ואז קצת עמוק.</li>
       <li>יד על הדופן. כשכבר לא קר, להרים טיפה.</li>
-      <li>שלב 2: קצה סנטימטר בפנים, מערבולת, שקט, מבריק.</li>
-      <li>חם מדי ליד (חצי שנייה), לסגור כשהקצה בפנים, להוריד.</li>
-      <li>לסובב את הקנקן כל הזמן.</li>
-      <li>אספרסו, ממשיכים לסובב, מוזגים מיד.</li>
+      <li>שלב 2: קצה סנטימטר בפנים, מערבולת קבועה, להטות קדימה בהדרגה. שקט ומבריק.</li>
+      <li>חם מדי ליד (חצי שנייה) או צריחה חזקה: לסגור כשהקצה בפנים, להוריד.</li>
+      <li>לסובב את הקנקן כל הזמן. דפיקה על השיש לכל היותר פעמיים.</li>
+      <li>אספרסו (35 מ"ל), ממשיכים לסובב, מוזגים מיד.</li>
     </ol>
-    <p>טיפים נוספים יש בחלק 2 של הסרטון.</p>
-    <a class="src" href="https://youtu.be/JrFIIMIvD7g" target="_blank" rel="noopener">חלק 2 ביוטיוב</a>
-    <p class="credit">מבוסס על "How to Steam Milk with DeLonghi Magnifica S - Part 1" של Tyler Martin. התמונות מתוך הסרטון.</p>
+    <p class="credit">מבוסס על "How to Steam Milk with DeLonghi Magnifica S", חלקים 1 ו-2, של Tyler Martin. התמונות מתוך הסרטונים.</p>
   </section>
 
   </main>

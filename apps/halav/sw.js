@@ -1,5 +1,5 @@
 // Opens offline. Network first (updates land right away), cache as fallback.
-const CACHE = 'halav-v1';
+const CACHE = 'halav-v2';
 const SHELL = [
   "./",
   "index.html",
@@ -14,6 +14,22 @@ const SHELL = [
   "img/attachment.jpg",
   "img/fill.jpg",
   "img/hero.jpg",
+  "img/p2-fix.jpg",
+  "img/p2-grip.jpg",
+  "img/p2-lower.jpg",
+  "img/p2-nozzle.jpg",
+  "img/p2-pitcher.jpg",
+  "img/p2-pour-space.jpg",
+  "img/p2-prime-compare.jpg",
+  "img/p2-prime-pitcher.jpg",
+  "img/p2-right.jpg",
+  "img/p2-shot35.jpg",
+  "img/p2-start-deep.jpg",
+  "img/p2-tap.jpg",
+  "img/p2-tilt-angle.jpg",
+  "img/p2-tilt-prop.jpg",
+  "img/p2-vortex.jpg",
+  "img/p2-wrong.jpg",
   "img/phase1-drawing.jpg",
   "img/phase1-real.jpg",
   "img/phase2-drawing.jpg",
