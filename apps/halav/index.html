@@ -112,6 +112,23 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 #index .wrap > div { display: flex; justify-content: space-between; align-items: center; }
 .credit { font-size: 14px; color: var(--muted); margin-top: 18px; }
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+/* Floating stopwatch: sits above the flip buttons, big targets for wet hands. */
+body { padding-bottom: 190px; }
+.sw { position: fixed; z-index: 6; inset-inline-start: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.14); }
+.sw button { border: 0; cursor: pointer; font-family: var(--display); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.sw .go { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px 0 16px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--fg); }
+.sw .go .t { font-weight: 700; font-size: 26px; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; min-width: 3.1em; text-align: center; }
+.sw .go .t small { font-size: 17px; opacity: .7; }
+.sw .go svg { width: 22px; height: 22px; flex: none; fill: currentColor; }
+.sw.run .go { background: var(--accent); color: var(--card); }
+.sw .rs { width: 52px; height: 52px; border-radius: 50%; background: none; color: var(--muted); display: grid; place-items: center; }
+.sw .rs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sw .rs:disabled { opacity: .3; cursor: default; }
 </style>
 
 <div class="wrap">
@@ -546,6 +563,16 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
   </div>
 </nav>
 
+<div class="sw" id="sw" role="group" aria-label="שעון עצר">
+  <button type="button" class="go" id="swGo" aria-label="הפעלה">
+    <svg id="swIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+    <span class="t" id="swT" aria-live="off">0:00<small>.0</small></span>
+  </button>
+  <button type="button" class="rs" id="swRs" aria-label="איפוס" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg>
+  </button>
+</div>
+
 <div id="index" hidden>
   <div class="wrap">
     <div><h2>כל השלבים</h2><button class="idx-btn" id="closeIdx" type="button">סגור</button></div>
@@ -617,6 +644,32 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
   document.addEventListener('visibilitychange', wake);
   document.addEventListener('click', wake);
   wake();
+
+  // stopwatch: tap the time to start/pause, the arrow to reset. Survives reloads and a locked screen.
+  var KEY = 'halav-sw', sw = { start: 0, acc: 0 }, raf = 0;
+  try { sw = JSON.parse(localStorage.getItem(KEY)) || sw; } catch (e) {}
+  var PLAY = 'M7 4.5v15l12-7.5z', PAUSE = 'M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z';
+  function elapsed() { return sw.acc + (sw.start ? Date.now() - sw.start : 0); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(sw)); } catch (e) {} }
+  function paint() {
+    var ms = elapsed(), s = Math.floor(ms / 1000);
+    $('swT').innerHTML = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2) + '<small>.' + Math.floor(ms % 1000 / 100) + '</small>';
+    if (sw.start) raf = requestAnimationFrame(paint);
+  }
+  function render() {
+    var on = !!sw.start;
+    $('sw').classList.toggle('run', on);
+    $('swIco').firstChild.setAttribute('d', on ? PAUSE : PLAY);
+    $('swGo').setAttribute('aria-label', on ? 'עצירה' : 'הפעלה');
+    $('swRs').disabled = !on && !sw.acc;
+    cancelAnimationFrame(raf); paint();
+  }
+  $('swGo').addEventListener('click', function () {
+    if (sw.start) { sw.acc += Date.now() - sw.start; sw.start = 0; } else { sw.start = Date.now(); }
+    save(); render();
+  });
+  $('swRs').addEventListener('click', function () { sw = { start: 0, acc: 0 }; save(); render(); });
+  render();
 
   show(fromHash(), false);
 })();

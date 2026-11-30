@@ -1,5 +1,5 @@
 // Opens offline. Network first (updates land right away), cache as fallback.
-const CACHE = 'halav-v2';
+const CACHE = 'halav-v3';
 const SHELL = [
   "./",
   "index.html",
