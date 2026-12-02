@@ -129,12 +129,34 @@ body { padding-bottom: 190px; }
 .sw .rs { width: 52px; height: 52px; border-radius: 50%; background: none; color: var(--muted); display: grid; place-items: center; }
 .sw .rs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .sw .rs:disabled { opacity: .3; cursor: default; }
+
+/* SOP: one short action per screen, big text, for following along at the machine (dry run first, then with milk). */
+.sop-btn { background: var(--accent); border-color: var(--accent); color: var(--card); }
+.sop-open-big { display: block; width: 100%; font: 700 19px var(--display); padding: 14px; margin: 4px 0 14px; border-radius: 12px; cursor: pointer;
+  background: var(--accent-soft); color: var(--accent); border: 1.5px solid var(--accent); }
+#sop { position: fixed; inset: 0; z-index: 8; background: var(--bg); overflow-y: auto;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 200px max(16px, env(safe-area-inset-left, 0px)); }
+body.sop-on .sw { z-index: 9; }
+#sop .wrap > .head { display: flex; align-items: center; gap: 12px; padding-bottom: 8px; }
+#sop .phase { font: 500 15px var(--display); color: var(--accent); margin: 18px 0 4px; }
+#sop .act { font: 700 30px/1.25 var(--display); text-wrap: balance; margin: 0 0 18px; }
+#sop .cue { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: baseline;
+  background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; font-size: 19px; }
+#sop .cue b { font: 700 15px var(--display); color: var(--accent); white-space: nowrap; }
+#sop .iff { background: var(--warn-soft); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; font-size: 18px; }
+#sop .iff b { color: var(--warn); }
+#sop .more { font: 500 16px var(--body); color: var(--muted); background: none; border: 0; border-bottom: 1px solid var(--line); padding: 2px 0; cursor: pointer; }
+#sop .done-card { text-align: center; padding-top: 30px; }
+#sop .done-card p { color: var(--muted); }
+#sopNav { z-index: 8; }
+#sopNav[hidden] { display: none; }
 </style>
 
 <div class="wrap">
   <header class="top">
     <span class="count" id="count">פתיחה</span>
     <div class="bar"><i id="bar"></i></div>
+    <button class="idx-btn sop-btn" id="openSop" type="button">סדר פעולות</button>
     <button class="idx-btn" id="openIdx" type="button">כל השלבים</button>
   </header>
 
@@ -149,6 +171,8 @@ body { padding-bottom: 190px; }
     <p>הסדר במכונה הזאת: <b>קודם מקציפים את החלב, ורק אחר כך מוציאים את האספרסו.</b></p>
     <p>השלבים מחלק 1. מה שהוא הוסיף בחלק 2 מופיע בתוך השלב המתאים במסגרת <b>"חלק 2"</b>, או כשלב חדש. בחלק 2 הוא צובע את החלב בכחול, כדי שיהיה אפשר לראות את המערבולת.</p>
     <p>מדפדפים עם הכפתורים למטה. בכל שלב יש קישור לרגע המדויק בסרטון.</p>
+    <p>ליד המכונה: <b>סדר פעולות</b>. פעולה אחת קצרה בכל מסך, ומה אמור לקרות. קודם עוברים עליו בלי חלב, אחר כך עם.</p>
+    <button type="button" class="sop-open-big" data-open-sop>לסדר הפעולות</button>
   </section>
 
   <!-- 1 -->
@@ -550,6 +574,7 @@ body { padding-bottom: 190px; }
       <li>לסובב את הקנקן כל הזמן. דפיקה על השיש לכל היותר פעמיים.</li>
       <li>אספרסו (35 מ"ל), ממשיכים לסובב, מוזגים מיד.</li>
     </ol>
+    <button type="button" class="sop-open-big" data-open-sop>לעבור על זה צעד אחרי צעד</button>
     <p class="credit">מבוסס על "How to Steam Milk with DeLonghi Magnifica S", חלקים 1 ו-2, של Tyler Martin. התמונות מתוך הסרטונים.</p>
   </section>
 
@@ -572,6 +597,23 @@ body { padding-bottom: 190px; }
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg>
   </button>
 </div>
+
+<div id="sop" hidden role="dialog" aria-label="סדר פעולות">
+  <div class="wrap">
+    <div class="head">
+      <span class="count" id="sopCount"></span>
+      <div class="bar"><i id="sopBar"></i></div>
+      <button class="idx-btn" id="closeSop" type="button">למדריך</button>
+    </div>
+    <div id="sopCard" aria-live="polite"></div>
+  </div>
+</div>
+<nav class="flip" id="sopNav" hidden aria-label="סדר פעולות">
+  <div class="in">
+    <button type="button" id="sopPrev">אחורה</button>
+    <button type="button" id="sopNext" class="next">עשיתי</button>
+  </div>
+</nav>
 
 <div id="index" hidden>
   <div class="wrap">
@@ -606,8 +648,69 @@ body { padding-bottom: 190px; }
   $('next').addEventListener('click', function () { show(cur === last ? 0 : cur + 1); });
   window.addEventListener('hashchange', function () { show(fromHash(), false); });
 
+  // SOP: short actions to follow at the machine. g = guide step with the full explanation.
+  var SOP = [
+    { p: 'הכנה', a: 'משהו מקופל מתחת לחזית המכונה, כדי שתהיה מוטה קצת אחורה.', g: 3 },
+    { p: 'הכנה', a: 'חלב מלא וקר בקנקן, עד החצי.', c: [['רואים', 'בערך 200 מ"ל, מתחת לתחתית הזרבובית']], g: 2 },
+    { p: 'הכנה', a: 'בודקים שהפיה בקצה המקל תקועה חזק.', g: 1 },
+    { p: 'הכנה', a: 'כוס ריקה מתחת למקל. פותחים קיטור לכמה שניות, וסוגרים.', c: [['רואים', 'יוצא קיטור נקי']], g: 4 },
+    { p: 'הכנה', a: 'מיד: זרבובית הקנקן צמודה למקל, מטים את הקנקן אליך.', c: [['רואים', 'קצה המקל באמצע הקנקן']], i: 'אל תחכה. אם עובר זמן, הלחץ יורד ומתחיל טפטוף.', g: 5 },
+    { p: 'הכנה', a: 'מזיזים את הקנקן הצידה: הקצה בערך באמצע הדרך בין המרכז לדופן.', c: [['זוכרים', 'מכאן לא זזים עד הסוף']], g: 5 },
+    { p: 'הכנה', a: 'יד אחת נשענת על המכונה. היד השנייה צמודה לדופן הקנקן.', g: 6 },
+    { p: 'הקצפה', a: 'הקצה סנטימטר בתוך החלב. פותחים קיטור.', c: [['שומעים', 'צריחה של שנייה-שתיים. זה בסדר']], g: 7 },
+    { p: 'הקצפה · שלב 1', a: 'מורידים קצת את הקנקן: הקצה בדיוק בפני השטח.', c: [['שומעים', 'קריעת נייר, בפרצים קצרים'], ['רואים', 'החלב עולה בנפח']], i: 'קול חזק ורציף = יותר מדי אוויר. לשקוע טיפה.', g: 8 },
+    { p: 'הקצפה · שלב 1', a: 'החלב עולה, אז מורידים את הקנקן איתו, לאט.', c: [['רואים', 'הקצה נשאר בפני השטח']], i: 'בועות גדולות למעלה? להחליק עם הקצה על פני השטח עד שנעלמות, ואז קצת עמוק.', g: 9 },
+    { p: 'המעבר', a: 'כשהדופן כבר לא קרה: מרימים את הקנקן טיפה. הקצה סנטימטר בפנים.', c: [['מרגישים', 'הדופן בחום של העור']], i: 'קפוצ\'ינו: אפשר להישאר בשלב 1 עוד קצת.', g: 10 },
+    { p: 'הקצפה · שלב 2', a: 'מטים את הקנקן קדימה לאט, ונותנים לחלב להסתובב.', c: [['רואים', 'מערבולת במהירות קבועה, מבריק, בלי בועות'], ['שומעים', 'הרבה יותר שקט']], g: 11 },
+    { p: 'סיום ההקצפה', a: 'סוגרים את הקיטור כשהקצה עדיין בתוך החלב.', c: [['מרגישים', 'הדופן חמה מדי להחזיק חצי שנייה'], ['שומעים', 'צריחה חזקה יותר']], g: 12 },
+    { p: 'סיום ההקצפה', a: 'רק עכשיו מורידים את הקנקן.', g: 12 },
+    { p: 'אחרי', a: 'מסובבים את הקנקן בתנועה מעגלית, ולא עוצרים.', g: 13 },
+    { p: 'אחרי', a: 'דפיקה על השיש. פעם או פעמיים, לא יותר.', i: 'עדיין צצות בועות? כנראה עדיף להתחיל מחדש.', g: 14 },
+    { p: 'קפה', a: 'מוציאים אספרסו. ממשיכים לסובב את הקנקן.', g: 15 },
+    { p: 'מזיגה', a: 'הקפה מוכן: מוזגים מיד.', c: [['רואים', 'החלב כמו צבע רטוב']], g: 16 }
+  ];
+  var sc = 0, sopFrom = 0;
+  function esc(t) { return t.replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); }
+  function sopShow(i) {
+    sc = Math.min(Math.max(i, 0), SOP.length);
+    var done = sc === SOP.length, h = '';
+    if (done) {
+      h = '<div class="done-card"><p class="phase">סוף</p><p class="act">זהו, סבב שלם.</p><p>בפעם הראשונה בלי חלב, אחר כך עם. שעון העצר למטה סופר כמה זמן הקיטור פתוח (בהדגמה: בערך דקה).</p></div>';
+    } else {
+      var s = SOP[sc];
+      h = '<p class="phase">' + esc(s.p) + '</p><p class="act">' + esc(s.a) + '</p>';
+      if (s.c) h += '<div class="cue">' + s.c.map(function (c) { return '<b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span>'; }).join('') + '</div>';
+      if (s.i) h += '<div class="iff"><b>אם: </b>' + esc(s.i) + '</div>';
+      h += '<button type="button" class="more" data-g="' + s.g + '">ההסבר המלא במדריך</button>';
+    }
+    $('sopCard').innerHTML = h;
+    $('sopCount').textContent = done ? 'סיום' : (sc + 1) + ' מתוך ' + SOP.length;
+    $('sopBar').style.width = (sc / SOP.length * 100) + '%';
+    $('sopPrev').disabled = sc === 0;
+    $('sopNext').textContent = done ? 'עוד סבב' : 'עשיתי';
+    $('sop').scrollTo(0, 0);
+  }
+  function sopOpen() { sopFrom = cur; $('sop').hidden = false; $('sopNav').hidden = false; document.body.classList.add('sop-on'); sopShow(0); }
+  function sopClose(goTo) {
+    $('sop').hidden = true; $('sopNav').hidden = true; document.body.classList.remove('sop-on');
+    show(typeof goTo === 'number' ? goTo : sopFrom);
+  }
+  $('openSop').addEventListener('click', sopOpen);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open-sop]'), function (b) { b.addEventListener('click', sopOpen); });
+  $('closeSop').addEventListener('click', function () { sopClose(); });
+  $('sopPrev').addEventListener('click', function () { sopShow(sc - 1); });
+  $('sopNext').addEventListener('click', function () { sopShow(sc === SOP.length ? 0 : sc + 1); });
+  $('sopCard').addEventListener('click', function (e) { var g = e.target.getAttribute && e.target.getAttribute('data-g'); if (g) sopClose(parseInt(g, 10)); });
+  function sopIsOpen() { return !$('sop').hidden; }
+
   // RTL: left arrow = forward
   document.addEventListener('keydown', function (e) {
+    if (sopIsOpen()) {
+      if (e.key === 'Escape') sopClose();
+      if (e.key === 'ArrowLeft' || e.key === ' ') { e.preventDefault(); sopShow(sc === SOP.length ? 0 : sc + 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); sopShow(sc - 1); }
+      return;
+    }
     if (!$('index').hidden) { if (e.key === 'Escape') $('index').hidden = true; return; }
     if (e.key === 'ArrowLeft' || e.key === ' ') { e.preventDefault(); show(cur + 1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); show(cur - 1); }
@@ -620,7 +723,9 @@ body { padding-bottom: 190px; }
     if (sx === null || !$('index').hidden) return;
     var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     sx = null;
-    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) show(dx > 0 ? cur + 1 : cur - 1);
+    if (!(Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5)) return;
+    if (sopIsOpen()) { if (dx > 0) { if (sc < SOP.length) sopShow(sc + 1); } else sopShow(sc - 1); return; }
+    show(dx > 0 ? cur + 1 : cur - 1);
   }, { passive: true });
 
   // index
@@ -672,6 +777,7 @@ body { padding-bottom: 190px; }
   render();
 
   show(fromHash(), false);
+  if (location.hash === '#sop') sopOpen();
 })();
 </script>
 
