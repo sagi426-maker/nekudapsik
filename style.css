@@ -125,6 +125,7 @@ main {
 
 /* Home */
 .page-tagline {
+  margin-top: 1em;
   font-size: 16px;
   font-weight: 400;
   color: var(--muted);
@@ -137,6 +138,8 @@ main {
 }
 
 .section-label {
+  font-weight: 400;
+  margin-top: 0;
   display: block;
   font-size: 13px;
   color: var(--muted);
