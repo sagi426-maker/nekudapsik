@@ -1,5 +1,5 @@
 // Opens offline. Network first (updates land right away), cache as fallback.
-const CACHE = 'side-a-v3';
+const CACHE = 'side-a-v4';
 const SHELL = [
   "./",
   "index.html",
