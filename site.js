@@ -170,16 +170,17 @@ lay();document.fonts.ready.then(lay);let mh=0,mt=0;new ResizeObserver(()=>{const
 })();
 // only a link inside the page glides. going back lands at once where the reader was
 addEventListener('click',e=>{if(e.target.closest?.('a[href^="#"]')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const h=document.documentElement;h.style.scrollBehavior='smooth';setTimeout(()=>h.style.scrollBehavior='',1500)}});
-// on every page but the home page the menu comes back when the reader scrolls up
-if(document.documentElement.dataset.p!='0'){const bar=document.querySelector('header');let lastY=0;addEventListener('scroll',()=>{const y=scrollY,up=y<lastY-3,down=y>lastY+3;if(up||down)lastY=y;else return;
-if(bar.classList.contains('stick')){if(y<4)bar.className='w';else bar.classList.toggle('show',up)}else if(y>innerHeight*.9)bar.classList.add('stick')},{passive:true})}
+// the menu goes down the page with the reader, on every page
+{const bar=document.querySelector('header');const f=()=>{const y=scrollY,on=bar.classList.contains('stick');if(on&&y<4)bar.className='w';else if(!on&&y>130){bar.classList.add('stick');bar.offsetWidth;bar.classList.add('show')}};if(bar){f();addEventListener('scroll',f,{passive:true})}}
+// home: when the reader gets to the portrait, it dances for five seconds and stands whole again. a click starts another dance
+{const m=document.querySelector('.mv');if(m){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>m.classList.add('on'),450)}},{threshold:.7}).observe(m);m.addEventListener('click',()=>m.classList.add('on'));m.children[1].addEventListener('animationend',()=>m.classList.remove('on'))}}
 // a print that is pressed grows into the opening of its post, and shrinks back on the way out
 {const num=u=>+(/\/post-(\d)(\.html)?$/.exec(u?new URL(u).pathname:'')||[])[1]||0,big=document.querySelector('.ph .art');
 const card=n=>{const e=n&&document.querySelector(`.art[data-a="${n}"]`),b=e&&e.getBoundingClientRect();return b&&b.top<innerHeight&&b.bottom>0?e:null};
 const tag=(e,v)=>{if(!e)return;e.style.viewTransitionName='art';v.finished.catch(()=>{}).then(()=>e.style.viewTransitionName='')};
 addEventListener('pageswap',e=>{if(e.viewTransition)tag(card(num(e.activation?.entry?.url))||big,e.viewTransition)});
 addEventListener('pagereveal',e=>{if(e.viewTransition)tag(big||card(num(self.navigation?.activation?.from?.url)),e.viewTransition)})}
-{const w=document.querySelector('.wa'),m=matchMedia('(max-width:800px)');let l=0,up=1;const own=()=>[...document.querySelectorAll('main a[href*="wa.me"]')].some(e=>{const b=e.getBoundingClientRect();return b.top<innerHeight&&b.bottom>0});if(w){const f=()=>{const y=scrollY,end=y+innerHeight>document.documentElement.scrollHeight-innerHeight*.9;if(Math.abs(y-l)>4){up=y<l;l=y}w.classList.toggle('on',y>innerHeight*.6&&!own()&&(!m.matches||up||end))};addEventListener('scroll',f,{passive:true});f()}}
+{const w=document.querySelector('.wa'),m=matchMedia('(max-width:800px)');let l=0,up=1;const own=()=>[...document.querySelectorAll('main a[href*="wa.me"]')].some(e=>{const b=e.getBoundingClientRect();return b.top<innerHeight&&b.bottom>0});if(w){const f=()=>{const y=scrollY,end=document.querySelector('main').getBoundingClientRect().bottom<innerHeight+30;if(Math.abs(y-l)>4){up=y<l;l=y}w.classList.toggle('on',y>innerHeight*.6&&!own()&&(!m.matches||end))};addEventListener('scroll',f,{passive:true});f()}}
 // about: three scenes that play once, when they are in view. without a script, or with reduced motion, they show their end state
 {const c=document.querySelector('.cnt'),h=document.querySelector('.heb'),d=document.querySelector('.doors');if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
 const see=(e,f)=>new IntersectionObserver((r,o)=>{if(r.some(x=>x.isIntersecting)){o.disconnect();f()}},{threshold:.55,rootMargin:'0px 0px -20% 0px'}).observe(e);
