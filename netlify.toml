@@ -5,6 +5,109 @@
   publish = "."
   command = ""
 
+# כתובות ישנות עם .html עוברות לכתובת בלי הסיומת
+[[redirects]]
+  from = "/about.html"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/work.html"
+  to = "/work"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy.html"
+  to = "/privacy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog.html"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/post-1.html"
+  to = "/post-1"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/post-2.html"
+  to = "/post-2"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/post-3.html"
+  to = "/post-3"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/post-4.html"
+  to = "/post-4"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/post-5.html"
+  to = "/post-5"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/post-6.html"
+  to = "/post-6"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/post-7.html"
+  to = "/post-7"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lab/4-weeks.html"
+  to = "/lab/4-weeks"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lab/star-guide.html"
+  to = "/lab/star-guide"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lab/strength-10.html"
+  to = "/lab/strength-10"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lab/side-a.html"
+  to = "/lab/side-a"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lab/mdv.html"
+  to = "/lab/mdv"
+  status = 301
+  force = true
+
 # הפניית כל שגיאת 404 לעמוד מותאם
 [[redirects]]
   from = "/*"
@@ -28,3 +131,8 @@
   for = "/*.webmanifest"
   [headers.values]
     Content-Type = "application/manifest+json"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
